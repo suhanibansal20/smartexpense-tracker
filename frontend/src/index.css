@@ -1,0 +1,320 @@
+/* ===================================================================
+   SmartExpense design tokens
+   Direction: a digital "passbook" — the quiet authority of a bank
+   ledger, not a flashy fintech dashboard. Ink navy + warm gold on a
+   soft sage-white page. Numbers always sit in a tabular mono so
+   amounts line up like they would in a real ledger column.
+=================================================================== */
+
+:root {
+  --color-bg: #F3F5EF;
+  --color-surface: #FFFFFF;
+  --color-ink: #1C2A40;
+  --color-ink-soft: #4A5870;
+  --color-gold: #B8862F;
+  --color-gold-soft: #E8D9B5;
+  --color-line: #DCE0D4;
+  --color-danger: #A8432F;
+  --color-success: #2F6B4F;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Auth pages ---------- */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 40px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.auth-brand {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--color-ink);
+}
+
+.auth-tagline {
+  font-size: 13px;
+  color: var(--color-ink-soft);
+  margin: 0 0 28px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.field input, .field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 11px;
+  background: var(--color-ink);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: #2A3B57;
+}
+
+.auth-switch {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--color-ink-soft);
+  text-align: center;
+}
+
+.auth-switch a {
+  color: var(--color-gold);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-error {
+  background: #FBEAE5;
+  color: var(--color-danger);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Dashboard shell ---------- */
+
+.dashboard {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  border-bottom: 2px solid var(--color-ink);
+  padding-bottom: 16px;
+}
+
+.dashboard-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.dashboard-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--color-ink-soft);
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--color-ink-soft);
+  text-decoration: underline;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* ---------- Summary cards (passbook entries) ---------- */
+
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.summary-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-gold);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.summary-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-soft);
+  margin: 0 0 8px;
+}
+
+.summary-value {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0;
+  color: var(--color-ink);
+}
+
+/* ---------- Charts panel ---------- */
+
+.panel-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+/* ---------- Expense form + list ---------- */
+
+.content-row {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 16px;
+}
+
+.expense-form .field input,
+.expense-form .field select {
+  background: #fff;
+}
+
+.expense-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.expense-table th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-soft);
+  padding: 0 8px 10px;
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.expense-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: middle;
+}
+
+.expense-table tbody tr:hover {
+  background: var(--color-bg);
+}
+
+.amount-cell {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-align: right;
+}
+
+.category-tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--color-gold-soft);
+  color: #6B4E14;
+}
+
+.row-delete {
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+
+@media (max-width: 860px) {
+  .panel-row, .content-row, .summary-row {
+    grid-template-columns: 1fr;
+  }
+}
